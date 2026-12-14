@@ -327,7 +327,7 @@
   .gig-title { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   /* Screenshots of the live freelance sites */
   .frame { overflow: hidden; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); }
-  .frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; transition: transform .6s var(--ease); }
+  .frame img, .frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; transition: transform .6s var(--ease); }
   .gig:hover .frame img, .project:hover .frame img { transform: scale(1.03); }
   .views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .views figcaption { margin-top: 7px; font: 400 12px/1.2 var(--mono); color: var(--muted); }
@@ -866,6 +866,7 @@
   const PROJECTS = [
     { featured: true, tall: true, glyph: 'F', shots: [['img/forge-workout.jpg', 'Forge workout logger mid-session'], ['img/forge-dashboard.jpg', 'Forge dashboard with calories and goals'], ['img/forge-nutrition.jpg', 'Forge nutrition tracker with daily calories ring']], cat: 'software', kind: 'Mobile app · Fitness', title: 'Forge', desc: 'Fitness and health tracker with workout logging, weekly and cycle scheduling, analytics, and offline food and calorie tracking.', tags: ['React Native', 'Expo', 'TypeScript', 'Supabase'], href: 'https://forge-umber-one.vercel.app', linkLabel: 'Try the demo' },
     { featured: true, cat: 'ai', kind: 'Team project · AI security', title: 'PatraRakshak', shot: ['img/patrarakshak.jpg', 'PatraRakshak screening report marking a vendor email Suspicious: injection score 0.9892 against a 0.9783 limit'], desc: 'Finds prompt-injection attacks hidden in pasted text and PDF/DOCX files, in English, Marathi and Hindi. I built the data pipeline, evaluation, API and UI, and shipped the MuRIL ensemble that cut external false alarms from 14.5% to 4.0%.', tags: ['PyTorch', 'MuRIL', 'FastAPI'], href: GH + 'PatraRakshak' },
+    { featured: true, cat: 'hardware', kind: 'College project · Computer vision', title: 'Pedestrian Detection Vehicle', video: ['img/pedestrian-car.mp4', 'img/pedestrian-car.jpg', 'Overhead clip of the four-wheel Arduino car driving across a desk under Bluetooth control'], desc: 'Arduino car that detects pedestrians with an onboard Raspberry Pi 4B or a laptop camera, and follows targets on its own. Clip: the Bluetooth drive test before our college showcase.', tags: ['Arduino', 'Raspberry Pi 4B', 'Computer vision', 'Bluetooth'] },
     { featured: true, cat: 'software', kind: 'Desktop app · F1', title: 'Lights Out', shot: ['img/lightsout.jpg', 'Lights Out dashboard replaying the Bahrain Grand Prix: track map with every car, tyre stints and the strategy sim'], desc: 'Formula 1 companion for Windows: desktop widgets, a live dashboard that goes live by itself each session, and a pit-strategy simulator calibrated on 200+ races. Replays any session since 2018.', tags: ['Python', 'PySide6', 'FastF1'], href: GH + 'lights-out' },
     { featured: true, cat: 'ai', kind: 'Big data · ML', title: 'Steam × Twitch Analytics', shot: ['img/steam-twitch.jpg', 'Power BI dashboard: trending games by score and how popular they are'], desc: 'Joins Steam reviews with Twitch viewership in PySpark, scores trending games and classifies popularity. Results go into Power BI.', tags: ['PySpark', 'Spark MLlib', 'Power BI'], href: GH + 'Big-Data-Solo-Project' },
     { featured: true, cat: 'ai', kind: 'AI / ML', title: 'Protein Structure Prediction', desc: 'Predicts 8-state protein secondary structure from amino-acid sequences, using multi-kernel CNN layers feeding a GRU.', tags: ['Python', 'PyTorch', 'CNN + GRU'], href: GH + 'Protein-prediction' },
@@ -919,6 +920,7 @@
       <article class="card spot project${p.tall ? ' tall' : ''} reveal" data-cat="${p.cat}" style="--i:${Math.min(i, 5)}">
         ${p.shots ? `<div class="cover phones">${p.shots.map(([src, alt]) => `<img src="${esc(src)}" alt="${esc(alt)}" width="391" height="849" loading="lazy">`).join('')}</div>`
           : p.tall ? `<div class="cover" aria-hidden="true"><span>${esc(p.glyph)}</span></div>`
+          : p.video ? `<div class="frame"><video src="${esc(p.video[0])}" poster="${esc(p.video[1])}" aria-label="${esc(p.video[2])}" width="1024" height="576" controls muted playsinline preload="none"></video></div>`
           : p.shot ? `<div class="frame"><img src="${esc(p.shot[0])}" alt="${esc(p.shot[1])}" width="1200" height="675" loading="lazy"></div>` : ''}
         <span class="kind">${esc(p.kind)}</span>
         <h3>${esc(p.title)}</h3>
